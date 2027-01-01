@@ -1,0 +1,25 @@
+
+Running 10 tests using 2 workers
+
+(node:4088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:35124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\clipboard.spec.ts:5:3 › Copy command and prompt: success (1.9s)
+  ok  2 tests\interactions.spec.ts:23:1 › Desktop selection, source links and mobile score cards stay in sync (2.0s)
+  ok  3 tests\clipboard.spec.ts:5:3 › Copy command and prompt: denied (1.9s)
+  ok  4 tests\interactions.spec.ts:50:1 › Three-second replay, Stop and reduced motion (1.9s)
+  ok  5 tests\clipboard.spec.ts:5:3 › Copy command and prompt: missing (1.8s)
+  ok  7 tests\clipboard.spec.ts:5:3 › Copy command and prompt: legacy (1.7s)
+landing 1440 { overflow: 0, heading: 172, demo: 638, setup: undefined, links: [] }
+landing 390 { overflow: 0, heading: 108, demo: 620, setup: undefined, links: [] }
+  ok  6 tests\interactions.spec.ts:81:1 › Docs links, setup, history and active sections (5.5s)
+landing 320 { overflow: 0, heading: 92, demo: 670, setup: undefined, links: [] }
+  ok  8 tests\layout.spec.ts:4:3 › Layout and navigation / (2.4s)
+docs 1440 { overflow: 0, heading: 48, demo: undefined, setup: 831, links: [] }
+docs 390 { overflow: 0, heading: 80, demo: undefined, setup: 1093, links: [] }
+docs 320 { overflow: 0, heading: 80, demo: undefined, setup: 1221, links: [] }
+  ok 10 tests\layout.spec.ts:4:3 › Layout and navigation /docs/ (2.1s)
+  ok  9 tests\interactions.spec.ts:126:1 › Mobile menus support keyboard, Escape, focus restoration and anchors (3.9s)
+
+  10 passed (17.4s)

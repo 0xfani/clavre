@@ -1,0 +1,2 @@
+# Preserve the exact bytes verified by both local analysis and the Box reader.
+fixtures/demo-xlnet.md text eol=lf

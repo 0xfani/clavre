@@ -1,0 +1,17 @@
+{
+	admin off
+	auto_https off
+}
+
+:8080 {
+	@web method GET HEAD
+	handle @web {
+		reverse_proxy https://your-web-sprite.sprites.app {
+			header_up Host your-web-sprite.sprites.app
+			header_up -Authorization
+			header_up -Cookie
+			header_down -Set-Cookie
+		}
+	}
+	respond 405
+}

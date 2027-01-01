@@ -1,0 +1,1 @@
+"""Clavre local MCP service."""

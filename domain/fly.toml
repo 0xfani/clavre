@@ -1,0 +1,24 @@
+app = "your-clavre-app"
+primary_region = "sin"
+
+[build]
+  image = "docker.io/library/caddy:2.11.9-alpine"
+
+[[files]]
+  guest_path = "/etc/caddy/Caddyfile"
+  local_path = "Caddyfile"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 40
+    hard_limit = 60
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
