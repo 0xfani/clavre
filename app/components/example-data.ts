@@ -43,11 +43,9 @@ export const robertaSource = {
   url: "https://arxiv.org/pdf/1907.11692v1#page=8",
 };
 
-export const setupCommand =
-  "hermes mcp add clavre --url https://mcp.clavre.xyz/mcp --auth oauth";
-
-export const samplePrompt =
-  "Use Clavre to compare XLNet v1 and v2 on MNLI-m development accuracy. Does RoBERTa still lead? Show the source tables.";
+export const setupCommand = "git clone https://github.com/0xfani/clavre.git\ncd clavre/backend\npy -3.14 -m venv .venv\n.\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt\nhermes mcp add clavre --command \"$PWD\\.venv\\Scripts\\python.exe\" --args \"$PWD\\run_clavre.py\"";
+export const unixCommand = "git clone https://github.com/0xfani/clavre.git\ncd clavre/backend\npython3.14 -m venv .venv\n.venv/bin/python -m pip install -r requirements.txt\nhermes mcp add clavre --command \"$PWD/.venv/bin/python\" --args \"$PWD/run_clavre.py\"";
+export const samplePrompt = "Use clavre_verify with example xlnet-mnli-m and note_id demo-xlnet.md. Compare XLNet v1 and v2 with RoBERTa v1. Show both margins and source tables. Does the original claim still hold?";
 
 export const docsNavigation = [
   {

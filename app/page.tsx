@@ -29,8 +29,7 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-lg max-w-[560px] font-lead text-[18px] leading-[28px] text-text-secondary text-pretty">
-              Clavre watches the papers you cite and tells your AI agent
-              when a new result could change your conclusion.
+              Clavre is a self-hosted research agent. Check a claim across paper versions with Hermes and keep the evidence.
             </p>
 
             <div className="mt-xl flex w-full flex-col items-center justify-center gap-[12px] sm:w-auto sm:flex-row">

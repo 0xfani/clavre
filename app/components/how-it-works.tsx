@@ -1,7 +1,7 @@
 const steps = [
   {
     title: "1. Connect",
-    description: "Add Clavre to Hermes and choose a research note in Box.",
+    description: "Install Clavre locally and try the XLNet example in Hermes.",
     illustration: (
       <svg width="52" height="52" viewBox="0 0 52 52" fill="none" aria-hidden="true" className="mb-md">
         <circle cx="14" cy="26" r="7" fill="#FED7AA" fillOpacity="0.55" stroke="#18181B" strokeWidth="1.5" />
@@ -13,7 +13,7 @@ const steps = [
   },
   {
     title: "2. Monitor",
-    description: "Clavre checks for new paper versions while your laptop is closed.",
+    description: "On your own Fly Sprite, schedule checks of the demo note in Box.",
     illustration: (
       <svg width="52" height="52" viewBox="0 0 52 52" fill="none" aria-hidden="true" className="mb-md">
         <rect x="11" y="10" width="22" height="28" rx="3" stroke="#18181B" strokeWidth="1.5" />

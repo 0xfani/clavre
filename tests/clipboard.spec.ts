@@ -23,7 +23,7 @@ for (const mode of ["success", "denied", "missing", "legacy"] as const) {
     }, mode);
     await page.goto("/docs/");
     for (const [label, selector, text] of [
-      ["Copy command", "#add-the-server code", setupCommand],
+      ["Copy command", "#add-the-server code[tabindex]", setupCommand],
       ["Copy prompt", "#check-a-claim p[tabindex]", samplePrompt],
     ]) {
       const target = page.locator(selector);
@@ -51,3 +51,13 @@ for (const mode of ["success", "denied", "missing", "legacy"] as const) {
     }
   });
 }
+
+test("Installer switches platform without changing the active command", async ({page}) => {
+  await page.goto("/docs/");
+  await page.getByRole("button", {name:"macOS / Linux"}).click();
+  const block = page.locator("#add-the-server code[tabindex]");
+  await expect(block).toContainText("python3.14 -m venv .venv");
+  await expect(block).toContainText("$PWD/.venv/bin/python");
+  await page.getByRole("button", {name:"Windows",exact:true}).click();
+  await expect(block).toHaveText(setupCommand);
+});

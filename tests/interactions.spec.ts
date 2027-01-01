@@ -83,7 +83,7 @@ test("Docs links, setup, history and active sections", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Connect Clavre" }).click();
   await expect(page).toHaveURL("/docs/");
-  await expect(page.getByRole("note", { name: "Setup preview" })).toContainText("Live access is not yet verified");
+  await expect(page.getByRole("note", { name: "Local installation" })).toContainText("Hermes runs Clavre on your computer");
   await expect(page.locator("#check-a-claim")).toContainText("Historical replay");
   expect(await page.locator("#check-a-claim a").evaluateAll(links => links.map(a => a.getAttribute("href"))))
     .toEqual([v1, v2, roberta]);
@@ -91,7 +91,7 @@ test("Docs links, setup, history and active sections", async ({ page }) => {
   const right = page.getByRole("complementary", { name: "On this page" });
   await page.getByRole("link", { name: "Jump to setup" }).click();
   await expect(page).toHaveURL("/docs/#add-the-server");
-  await expect(page.locator("#add-the-server code")).toBeInViewport();
+  await expect(page.locator("#add-the-server code[tabindex]")).toBeInViewport();
   await expect(left.locator("[aria-current]")).toHaveText("Connect to Hermes");
   await right.getByText("Check a claim").click();
   await expect(page).toHaveURL("/docs/#check-a-claim");

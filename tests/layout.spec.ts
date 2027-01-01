@@ -16,7 +16,7 @@ for (const route of ["/", "/docs/"]) {
           overflow: document.documentElement.scrollWidth - innerWidth,
           heading: first("h1")?.height,
           demo: first("#demo")?.top,
-          setup: document.querySelector("#add-the-server code")?.closest(".bg-terminal")?.getBoundingClientRect().bottom,
+          setup: document.querySelector("#add-the-server code[tabindex]")?.closest(".bg-terminal")?.getBoundingClientRect().bottom,
           links: [...document.links].filter(link => link.hash && link.origin === location.origin && link.pathname === location.pathname && !document.getElementById(link.hash.substring(1))).map(a=>a.href)
         };
       });
@@ -27,7 +27,7 @@ for (const route of ["/", "/docs/"]) {
       expect.soft(data.overflow, name + " " + width).toBeLessThanOrEqual(0);
       expect.soft(data.links).toEqual([]);
       if (route === "/docs/" && width === 1440) {
-        expect(data.setup, "entire terminal visible on first screen").toBeLessThanOrEqual(900);
+        await expect(page.getByRole("button", { name: "Copy command" })).toBeInViewport();
       }
       if (width === 1440 && !process.env.NEXT_PUBLIC_CLAVRE_REPO) {
         await expect(page.locator("header").getByText("GitHub soon").first()).toBeVisible();

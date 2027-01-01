@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { CopyButton } from "../components/copy-button";
 import {
   DocsMobileMenu,
@@ -15,6 +15,7 @@ import {
   robertaSource,
   samplePrompt,
   setupCommand,
+  unixCommand,
 } from "../components/example-data";
 import { Icon } from "../components/icons";
 import { DocsWash } from "../components/landscapes";
@@ -28,6 +29,8 @@ const sourceLinkClassName =
   "inline-flex min-h-[44px] items-center gap-xs rounded-sm font-label text-label-sm text-tertiary underline underline-offset-4 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 export default function DocsPage() {
+  const [unix, setUnix] = useState(false);
+  const install = unix ? unixCommand : setupCommand;
   const commandRef = useRef<HTMLElement>(null);
   const promptRef = useRef<HTMLParagraphElement>(null);
   const { activeSection, setActiveSection } = useActiveSection(docsTrackingSections);
@@ -85,14 +88,14 @@ export default function DocsPage() {
 
             <div
               role="note"
-              aria-label="Setup preview"
+              aria-label="Local installation"
               className="warning-surface mt-lg flex items-start gap-sm rounded-md border p-md"
             >
               <Icon name="info" className="mt-xs h-[18px] w-[18px] shrink-0 text-warning" />
               <div>
-                <div className="font-label text-label-sm text-warning">Setup preview</div>
+                <div className="font-label text-label-sm text-warning">Local installation</div>
                 <p className="mt-xs font-body text-body-md text-on-background text-pretty">
-                  The server address is a preview. Live access is not yet verified.
+                  Hermes runs Clavre on your computer. No hosted MCP URL is required.
                 </p>
               </div>
             </div>
@@ -100,14 +103,13 @@ export default function DocsPage() {
             <section id="before-you-start" className="mt-xl scroll-mt-[96px]">
               <h2 className={sectionHeadingClassName}>1. Before you start</h2>
               <p className="max-w-prose font-body text-body-md text-text-secondary text-pretty">
-                Have Hermes ready with remote MCP support. You can try the paper
-                example first. Connect Box when you want to monitor a saved note.
+                Install Git, Python 3.14 and Hermes. Run <code>hermes mcp list</code> in your Desktop profile. If clavre already exists, choose a different name.
               </p>
 
               <div className="mt-md flex items-start gap-sm rounded-md border border-border bg-surface p-md">
                 <Icon name="lock" className="mt-xs h-[18px] w-[18px] shrink-0 text-text-secondary" />
                 <p className="font-body text-body-md text-text-secondary text-pretty">
-                  Keep API keys out of chats and research notes.
+                  No Box or Fly account required. Your usual model fees may apply.
                 </p>
               </div>
             </section>
@@ -115,7 +117,18 @@ export default function DocsPage() {
             <section id="add-the-server" className="mt-xl scroll-mt-[96px]">
               <h2 className={sectionHeadingClassName}>2. Add the server</h2>
               <p className="max-w-prose font-body text-body-md text-text-secondary text-pretty">
-                Once the server is live, run this command and review the requested permissions.
+                Choose your system. Run each line in a terminal from a folder you plan to keep.
+              </p>
+              <div className="mt-sm flex flex-wrap gap-sm">
+                {["Windows", "macOS / Linux"].map((os, i) => (
+                  <button key={os} type="button" aria-pressed={unix === Boolean(i)}
+                    onClick={() => setUnix(Boolean(i))}
+                    className={`rounded-md border border-border px-md py-sm font-label text-label-sm ${unix === Boolean(i) ? "bg-primary text-white" : "bg-surface text-on-surface"}`}>
+                    {os}
+                  </button>
+                ))}
+              </div>
+              <p className="sr-only">Installation commands
               </p>
 
               <div className="mt-md overflow-hidden rounded-lg border border-primary bg-terminal text-on-terminal">
@@ -123,11 +136,11 @@ export default function DocsPage() {
                   <div className="flex items-center gap-sm">
                     <Icon name="terminal" className="h-[18px] w-[18px] text-cyan" />
                     <span className="whitespace-nowrap font-label text-label-sm text-on-terminal/80">
-                      Terminal · Preview
+                      {unix ? "Bash / Zsh" : "PowerShell"}
                     </span>
                   </div>
                   <CopyButton
-                    text={setupCommand}
+                    text={install}
                     label="Copy command"
                     copiedLabel="Copied"
                     tone="terminal"
@@ -139,21 +152,20 @@ export default function DocsPage() {
                   <code
                     ref={commandRef}
                     tabIndex={-1}
-                    className="block whitespace-nowrap font-code text-[13px] leading-5 text-on-terminal select-text sm:text-code"
+                    className="block whitespace-pre font-code text-[13px] leading-5 text-on-terminal select-text sm:text-code"
                   >
-                    {setupCommand}
+                    {install}
                   </code>
                 </div>
               </div>
 
               <p className="mt-md max-w-prose font-body text-body-md text-text-secondary text-pretty">
-                After authorization, check that Hermes lists Clavre and its tools. If
-                the server is missing, see Troubleshooting.
+                Enable <strong>clavre_verify</strong> and <strong>clavre_status</strong> when prompted. Save, then run <code>hermes mcp test clavre</code>. Look for a successful connection. Restart Hermes Desktop and open a new chat with a tool-capable model.
               </p>
 
               <div className="mt-sm">
                 <a
-                  href="https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp"
+                  href="https://hermesagent.com/docs/user-guide/features/mcp"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={sourceLinkClassName}
@@ -301,25 +313,24 @@ export default function DocsPage() {
             <section id="monitor-a-note" className="mt-2xl scroll-mt-[96px]">
               <h2 className={sectionHeadingClassName}>4. Monitor a note</h2>
               <p className="max-w-prose font-body text-body-md text-text-secondary text-pretty">
-                Connect Box through the configured Sprites connector. Choose{" "}
+                Optional private pilot. Follow the <a className="underline" href="https://github.com/0xfani/clavre/blob/main/backend/BOX-PRIVATE.md">Fly and Box guide</a> to connect your own private Sprite and the exact file{" "}
                 <code className="break-all rounded-sm border border-border bg-surface px-xs py-xs font-code text-[13px] leading-5 text-on-surface sm:text-code">
-                  transformer-comparison.md
+                  demo-xlnet.md
                 </code>{" "}
-                and confirm the paper version, model, metric and dataset split.
+                from the repository. Local watches are temporary.
               </p>
 
               <div className="mt-md rounded-md border border-border bg-surface p-md">
                 <div className="mb-xs font-label text-label-sm text-text-secondary">
-                  Sample request
+                  Private pilot · PowerShell from backend
                 </div>
                 <p className="select-text font-code text-code text-on-surface">
-                  Watch this note daily. Flag revisions that change the comparison.
+                  pwsh -File ./Test-Clavre.ps1 -PrivateBox watch
                 </p>
               </div>
 
               <p className="mt-md max-w-prose font-body text-body-md text-text-secondary text-pretty">
-                The proposed setup keeps the schedule on a Sprite. Once live access is
-                verified, return to Hermes and ask what changed since your last review.
+                Approve the baseline, then configure a daily Fly Automation separately. The worker checks the pinned file against historical evidence. It does not fetch new papers.
               </p>
             </section>
 
@@ -333,16 +344,16 @@ export default function DocsPage() {
               <div className="mt-md flex flex-col gap-md rounded-lg bg-terminal p-md text-on-terminal">
                 <div className="flex items-center justify-between border-b border-on-terminal/15 pb-sm">
                   <span className="font-label text-label-sm text-on-terminal/80">
-                    Example responses · Send to Hermes
+                    Private pilot · PowerShell from backend
                   </span>
                 </div>
 
                 <div className="flex flex-col gap-sm">
                   <div className="select-text rounded-md border border-on-terminal/15 bg-on-terminal/5 p-sm font-body text-body-md text-on-terminal">
-                    “Keep the original version.”
+                    pwsh -File ./Test-Clavre.ps1 -PrivateBox status
                   </div>
                   <div className="select-text rounded-md border border-on-terminal/15 bg-on-terminal/5 p-sm font-body text-body-md text-on-terminal">
-                    “Save a companion note in Box.”
+                    pwsh -File ./Test-Clavre.ps1 -PrivateBox export
                   </div>
                 </div>
 
@@ -366,8 +377,7 @@ export default function DocsPage() {
                     />
                   </summary>
                   <p className="mt-sm max-w-prose font-body text-body-md text-text-secondary text-pretty">
-                    Check the endpoint and deployment status. A preview address may be
-                    unavailable.
+                    Run <code>hermes mcp list</code> in the same profile. Check that the install folder has not moved. See the <a className="underline" href="https://github.com/0xfani/clavre#troubleshooting">troubleshooting guide</a>.
                   </p>
                 </details>
 

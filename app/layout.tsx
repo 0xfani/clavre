@@ -8,7 +8,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "Clavre — Know when your knowledge changes", template: "%s · Clavre" },
-  description: "Follow the papers you cite. See how a revised benchmark changes your conclusion, with evidence for every comparison.",
+  description: "Clavre is an open-source, self-hosted research agent that helps AI assistants verify research claims, track changes, and preserve evidence through MCP.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -22,4 +22,3 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     </html>
   );
 }
-
