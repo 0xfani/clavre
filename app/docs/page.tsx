@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CopyButton } from "../components/copy-button";
 import {
   DocsMobileMenu,
@@ -31,6 +31,32 @@ const sourceLinkClassName =
 export default function DocsPage() {
   const [unix, setUnix] = useState(false);
   const install = unix ? unixCommand : setupCommand;
+  // Restore direct links after web fonts and browser navigation settle.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id || !docsTrackingSections.includes(id)) return;
+    let cancelled = false;
+    const cancel = () => { cancelled = true; };
+    const events = ["wheel", "touchstart", "keydown", "pointerdown"];
+    events.forEach(event => window.addEventListener(event, cancel, { once: true }));
+    const restore = () => {
+      void document.fonts.ready.then(() => requestAnimationFrame(() => {
+        if (cancelled || location.hash.slice(1) !== id) return;
+        const section = document.getElementById(id);
+        if (!section) return;
+        const top = section.getBoundingClientRect().top;
+        if (top < 60 || top > innerHeight - 64) section.scrollIntoView({ behavior: "instant" });
+      }));
+    };
+    if (document.readyState === "complete") restore();
+    else window.addEventListener("load", restore, { once: true });
+    return () => {
+      cancel();
+      window.removeEventListener("load", restore);
+      events.forEach(event => window.removeEventListener(event, cancel));
+    };
+  }, []);
+
   const commandRef = useRef<HTMLElement>(null);
   const promptRef = useRef<HTMLParagraphElement>(null);
   const { activeSection, setActiveSection } = useActiveSection(docsTrackingSections);
